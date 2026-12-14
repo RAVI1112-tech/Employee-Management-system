@@ -3,49 +3,89 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Employee Management System</title>
+    <meta name="theme-color" content="#7c3aed">
+    <title>Employee Management App</title>
     <link rel="stylesheet" href="style.css">
 </head>
+<link rel="manifest"href="manifest.json".
+<meta name="theme-color"content="#6c3ce9">
 <body>
+
     <header>
-        <h1>Employee Management System</h1>
-        <p>Manage your employees efficiently</p>
+        <h1>Employee Hub</h1>
+        <p>Manage your team smarter!</p>
     </header>
 
     <main>
+
+        <section class="dashboard-card">
+            <p>Total Employees</p>
+            <h2 id="count">0</h2>
+            <p>Welcome to your employee dashboard</p>
+        </section>
+
         <section class="form-box">
-            <h2 id="formTitle">Add Employee</h2>
+            <h2 id="formTitle">Add New Employee</h2>
+
             <form id="employeeForm">
                 <input type="hidden" id="editIndex">
-                <input type="text" id="name" placeholder="Employee Name" required>
-                <input type="email" id="email" placeholder="Email Address" required>
-                <input type="text" id="department" placeholder="Department" required>
-                <input type="number" id="salary" placeholder="Salary" min="1" required>
-                <button type="submit">Save Employee</button>
+
+                <input type="text" id="name"
+                    placeholder="Employee Name" required>
+
+                <input type="email" id="email"
+                    placeholder="Email Address" required>
+
+                <input type="text" id="department"
+                    placeholder="Department" required>
+
+                <input type="number" id="salary"
+                    placeholder="Monthly Salary" min="1" required>
+
+                <button type="submit" id="submitBtn">
+                    Add Employee
+                </button>
             </form>
         </section>
 
         <section class="employee-box">
-            <h2>Employee Records</h2>
-            <input type="text" id="search" placeholder="Search employees...">
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Name</th>
-                            <th>Email</th>
-                            <th>Department</th>
-                            <th>Salary</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody id="employeeList"></tbody>
-                </table>
+            <h2>Our Employees</h2>
+
+            <input type="text" id="search"
+                placeholder="Search employees...">
+
+            <div id="employeeList" class="employee-list"></div>
+
+            <div class="backup-section">
+                <h3>Employee Backup</h3>
+
+                <button type="button" onclick="exportEmployees()">
+                    Export Employees
+                </button>
+
+                <label for="importFile" class="import-button">
+                    Import Employees
+                </label>
+
+                <input type="file" id="importFile"
+                    accept=".json" onchange="importEmployees(event)">
             </div>
-            <p id="count">Total Employees: 0</p>
         </section>
+
     </main>
 
-    <script src="script.js"></script>
+    <script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(() => console.log("Employee Hub app is ready!"))
+            .catch(error => console.log("Service Worker Error:", error));
+    });
+}
+</script>
+
+</body>
+</html>
+    </script>
 </body>
 </html>
